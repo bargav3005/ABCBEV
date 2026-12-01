@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "author": "BMS balancer",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -80,
+      "left": -180,
+      "attrs": {
+        "i2cAddress": "0x3C"
+      }
+    },
+    {
+      "type": "wokwi-arduino-nano",
+      "id": "nano",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot1",
+      "top": -220,
+      "left": 160,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot2",
+      "top": -220,
+      "left": 230,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot3",
+      "top": -220,
+      "left": 300,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot4",
+      "top": -220,
+      "left": 370,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "pot5",
+      "top": -220,
+      "left": 440,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds1",
+      "top": -10,
+      "left": 340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds2",
+      "top": -10,
+      "left": 410,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds3",
+      "top": -10,
+      "left": 480,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "ds4",
+      "top": -10,
+      "left": 550,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rpull",
+      "top": 100,
+      "left": 340,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r0",
+      "top": 190,
+      "left": 200,
+      "attrs": {
+        "value": "680"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led0",
+      "top": 240,
+      "left": 210,
+      "attrs": {
+        "color": "green",
+        "label": "SW0"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 190,
+      "left": 270,
+      "attrs": {
+        "value": "680"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 240,
+      "left": 280,
+      "attrs": {
+        "color": "green",
+        "label": "SW1"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 190,
+      "left": 340,
+      "attrs": {
+        "value": "680"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 240,
+      "left": 350,
+      "attrs": {
+        "color": "green",
+        "label": "SW2"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 190,
+      "left": 410,
+      "attrs": {
+        "value": "680"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 240,
+      "left": 420,
+      "attrs": {
+        "color": "green",
+        "label": "SW3"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 190,
+      "left": 480,
+      "attrs": {
+        "value": "680"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led4",
+      "top": 240,
+      "left": 490,
+      "attrs": {
+        "color": "green",
+        "label": "SW4"
+      }
+    }
+  ],
+  "connections": [
+    [ "nano:5V", "oled:VCC", "red", [ "v-120", "h-110" ] ],
+    [ "nano:GND.2", "oled:GND", "black", [ "v-110", "h-120" ] ],
+    [ "nano:A4", "oled:SDA", "purple", [ "v-100", "h-110" ] ],
+    [ "nano:A5", "oled:SCL", "orange", [ "v-90", "h-130" ] ],
+
+    [ "pot1:VCC", "pot2:VCC", "red", [ "h70" ] ],
+    [ "pot2:VCC", "pot3:VCC", "red", [ "h70" ] ],
+    [ "pot3:VCC", "pot4:VCC", "red", [ "h70" ] ],
+    [ "pot4:VCC", "pot5:VCC", "red", [ "h70" ] ],
+    [ "pot1:VCC", "nano:5V", "red", [ "v60", "h-100" ] ],
+
+    [ "pot1:GND", "pot2:GND", "black", [ "h70" ] ],
+    [ "pot2:GND", "pot3:GND", "black", [ "h70" ] ],
+    [ "pot3:GND", "pot4:GND", "black", [ "h70" ] ],
+    [ "pot4:GND", "pot5:GND", "black", [ "h70" ] ],
+    [ "pot1:GND", "nano:GND.2", "black", [ "v50", "h-90" ] ],
+
+    [ "pot1:SIG", "nano:A0", "blue", [ "v40", "h-80" ] ],
+    [ "pot2:SIG", "nano:A1", "blue", [ "v30", "h-150" ] ],
+    [ "pot3:SIG", "nano:A2", "blue", [ "v20", "h-220" ] ],
+    [ "pot4:SIG", "nano:A3", "blue", [ "v10", "h-290" ] ],
+    [ "pot5:SIG", "nano:A6", "blue", [ "v0", "h-360" ] ],
+
+    [ "nano:5V", "ds1:VCC", "red", [ "v-10", "h330" ] ],
+    [ "ds1:VCC", "ds2:VCC", "red", [ "h70" ] ],
+    [ "ds2:VCC", "ds3:VCC", "red", [ "h70" ] ],
+    [ "ds3:VCC", "ds4:VCC", "red", [ "h70" ] ],
+    [ "ds1:VCC", "rpull:2", "red", [ "v80" ] ],
+
+    [ "nano:GND.2", "ds1:GND", "black", [ "v-20", "h320" ] ],
+    [ "ds1:GND", "ds2:GND", "black", [ "h70" ] ],
+    [ "ds2:GND", "ds3:GND", "black", [ "h70" ] ],
+    [ "ds3:GND", "ds4:GND", "black", [ "h70" ] ],
+
+    [ "nano:2", "ds1:DQ", "gold", [ "v-15", "h260" ] ],
+    [ "ds1:DQ", "ds2:DQ", "gold", [ "h70" ] ],
+    [ "ds2:DQ", "ds3:DQ", "gold", [ "h70" ] ],
+    [ "ds3:DQ", "ds4:DQ", "gold", [ "h70" ] ],
+    [ "ds1:DQ", "rpull:1", "gold", [ "v70" ] ],
+
+    [ "nano:3", "r0:1", "green", [ "v80", "h120" ] ],
+    [ "r0:2", "led0:A", "green", [ "v20" ] ],
+    [ "led0:C", "nano:GND.1", "black", [ "v30", "h-140", "v-80" ] ],
+
+    [ "nano:4", "r1:1", "green", [ "v70", "h180" ] ],
+    [ "r1:2", "led1:A", "green", [ "v20" ] ],
+    [ "led1:C", "led0:C", "black", [ "h-70" ] ],
+
+    [ "nano:5", "r2:1", "green", [ "v60", "h240" ] ],
+    [ "r2:2", "led2:A", "green", [ "v20" ] ],
+    [ "led2:C", "led1:C", "black", [ "h-70" ] ],
+
+    [ "nano:6", "r3:1", "green", [ "v50", "h300" ] ],
+    [ "r3:2", "led3:A", "green", [ "v20" ] ],
+    [ "led3:C", "led2:C", "black", [ "h-70" ] ],
+
+    [ "nano:7", "r4:1", "green", [ "v40", "h360" ] ],
+    [ "r4:2", "led4:A", "green", [ "v20" ] ],
+    [ "led4:C", "led3:C", "black", [ "h-70" ] ]
+  ],
+  "dependencies": {}
+}
